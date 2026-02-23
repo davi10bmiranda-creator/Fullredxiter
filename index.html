@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FULL RED SUPREMO</title>
+
+<style>
+body{
+  background:black;
+    font-family:Arial;
+      color:white;
+        text-align:center;
+          margin:0;
+            overflow:hidden;
+            }
+
+            /* LOGIN E PAINEL */
+            .box{
+              background:#141414;
+                padding:25px;
+                  border-radius:20px;
+                    width:90%;
+                      max-width:400px;
+                        margin:auto;
+                          margin-top:40px;
+                            box-shadow:0 0 30px red;
+                              transition:0.5s;
+                              }
+
+                              input{
+                                width:90%;
+                                  padding:12px;
+                                    margin:10px;
+                                      border:none;
+                                        border-radius:10px;
+                                          background:#1f1f1f;
+                                            color:white;
+                                              outline:none;
+                                              }
+
+                                              button{
+                                                width:95%;
+                                                  padding:12px;
+                                                    margin:8px;
+                                                      border:none;
+                                                        border-radius:12px;
+                                                          background:red;
+                                                            color:white;
+                                                              font-weight:bold;
+                                                                cursor:pointer;
+                                                                  transition:0.3s;
+                                                                  }
+
+                                                                  button:hover{
+                                                                    background:#ff2a2a;
+                                                                      box-shadow:0 0 15px red;
+                                                                      }
+
+                                                                      .fun{
+                                                                        background:#1c1c1c;
+                                                                          padding:12px;
+                                                                            margin:10px;
+                                                                              border-radius:12px;
+                                                                                box-shadow:0 0 10px red inset;
+                                                                                  transition:0.3s;
+                                                                                  }
+
+                                                                                  .slider{
+                                                                                    width:90%;
+                                                                                    }
+
+                                                                                    /* STATUS ATIVO */
+                                                                                    .active{
+                                                                                      background:#ff2a2a !important;
+                                                                                        color:white !important;
+                                                                                          box-shadow:0 0 20px red;
+                                                                                            animation:pulse 1s infinite alternate;
+                                                                                            }
+
+                                                                                            @keyframes pulse{
+                                                                                              from{box-shadow:0 0 10px red;}
+                                                                                                to{box-shadow:0 0 30px red;}
+                                                                                                }
+
+                                                                                                /* NOTIFICAÇÃO */
+                                                                                                #notify{
+                                                                                                  position:fixed;
+                                                                                                    top:20px;
+                                                                                                      left:50%;
+                                                                                                        transform:translateX(-50%);
+                                                                                                          background:red;
+                                                                                                            color:white;
+                                                                                                              padding:12px 25px;
+                                                                                                                border-radius:20px;
+                                                                                                                  opacity:0;
+                                                                                                                    transition:0.4s;
+                                                                                                                      z-index:100;
+                                                                                                                        font-weight:bold;
+                                                                                                                        }
+
+                                                                                                                        #notify.show{
+                                                                                                                          opacity:1;
+                                                                                                                            top:50px;
+                                                                                                                            }
+
+                                                                                                                            /* FUNDO ANIMADO */
+                                                                                                                            canvas{
+                                                                                                                              position:fixed;
+                                                                                                                                top:0;
+                                                                                                                                  left:0;
+                                                                                                                                    z-index:-1;
+                                                                                                                                    }
+                                                                                                                                    </style>
+                                                                                                                                    </head>
+
+                                                                                                                                    <body>
+
+                                                                                                                                    <canvas id="bg"></canvas>
+                                                                                                                                    <div id="notify"></div>
+
+                                                                                                                                    <!-- LOGIN -->
+                                                                                                                                    <div class="box" id="login">
+                                                                                                                                    <h2>FULL RED LOGIN</h2>
+                                                                                                                                    <input type="text" id="user" placeholder="Usuário">
+                                                                                                                                    <input type="password" id="pass" placeholder="Senha">
+                                                                                                                                    <button onclick="login()">ENTRAR</button>
+                                                                                                                                    </div>
+
+                                                                                                                                    <!-- PAINEL -->
+                                                                                                                                    <div class="box" id="panel" style="display:none;">
+                                                                                                                                    <h2>FULL RED SUPREMO</h2>
+
+                                                                                                                                    <div class="fun">
+                                                                                                                                    Aimbot: <span id="aimbotStatus">Desativado</span>
+                                                                                                                                    <button onclick="toggle('aimbotStatus')">Ativar</button>
+                                                                                                                                    </div>
+
+                                                                                                                                    <div class="fun">
+                                                                                                                                    ESP: <span id="espStatus">Desativado</span>
+                                                                                                                                    <button onclick="toggle('espStatus')">Ativar</button>
+                                                                                                                                    </div>
+
+                                                                                                                                    <div class="fun">
+                                                                                                                                    NoRecoil: <span id="norecoilStatus">Desativado</span>
+                                                                                                                                    <button onclick="toggle('norecoilStatus')">Ativar</button>
+                                                                                                                                    </div>
+
+                                                                                                                                    <div class="fun">
+                                                                                                                                    AimLock: <span id="aimlockStatus">Desativado</span>
+                                                                                                                                    <button onclick="toggle('aimlockStatus')">Ativar</button>
+                                                                                                                                    </div>
+
+                                                                                                                                    <div class="fun">
+                                                                                                                                    Alvo Visual: <span id="targetStatus">Cabeça</span>
+                                                                                                                                    <br><br>
+                                                                                                                                    <button onclick="setTarget('Cabeça')">Cabeça</button>
+                                                                                                                                    <button onclick="setTarget('Pescoço')">Pescoço</button>
+                                                                                                                                    <button onclick="setTarget('Corpo')">Corpo</button>
+                                                                                                                                    </div>
+
+                                                                                                                                    <div class="fun">
+                                                                                                                                    FOV: <span id="fovValue">50</span>
+                                                                                                                                    <br>
+                                                                                                                                    <input type="range" min="0" max="100" value="50" class="slider"
+                                                                                                                                    oninput="document.getElementById('fovValue').innerText=this.value">
+                                                                                                                                    </div>
+
+                                                                                                                                    <button onclick="ativarTodas()">INJETAR NO FREE FIRE</button>
+
+                                                                                                                                    </div>
+
+                                                                                                                                    <script>
+                                                                                                                                    function login(){
+                                                                                                                                    const user = document.getElementById("user").value;
+                                                                                                                                    const pass = document.getElementById("pass").value;
+
+                                                                                                                                    if(user==="FullRed" && pass==="Omega666"){
+                                                                                                                                    document.getElementById("login").style.display="none";
+                                                                                                                                    document.getElementById("panel").style.display="block";
+                                                                                                                                    }else{
+                                                                                                                                    alert("Acesso Negado");
+                                                                                                                                    }
+                                                                                                                                    }
+
+                                                                                                                                    function toggle(id){
+                                                                                                                                    let el = document.getElementById(id);
+                                                                                                                                    if(el.innerText.includes("Desativado")){
+                                                                                                                                    el.innerHTML="Ativado ✅";
+                                                                                                                                    el.parentNode.classList.add("active");
+                                                                                                                                    notify("✅ "+id+" ativado");
+                                                                                                                                    }else{
+                                                                                                                                    el.innerHTML="Desativado";
+                                                                                                                                    el.parentNode.classList.remove("active");
+                                                                                                                                    notify("❌ "+id+" desativado");
+                                                                                                                                    }
+                                                                                                                                    }
+
+                                                                                                                                    function setTarget(valor){
+                                                                                                                                    document.getElementById("targetStatus").innerText=valor;
+                                                                                                                                    notify("🎯 Alvo definido: "+valor);
+                                                                                                                                    }
+
+                                                                                                                                    function ativarTodas(){
+                                                                                                                                    const arr = ['aimbotStatus','espStatus','norecoilStatus','aimlockStatus'];
+                                                                                                                                    arr.forEach(id=>{
+                                                                                                                                    document.getElementById(id).innerHTML="Ativado ✅";
+                                                                                                                                    document.getElementById(id).parentNode.classList.add("active");
+                                                                                                                                    });
+                                                                                                                                    notify("🔥 TODAS AS FUNÇÕES ATIVADAS 🔥");
+                                                                                                                                    }
+
+                                                                                                                                    /* NOTIFICAÇÃO */
+                                                                                                                                    function notify(text){
+                                                                                                                                    const n=document.getElementById("notify");
+                                                                                                                                    n.innerText=text;
+                                                                                                                                    n.classList.add("show");
+                                                                                                                                    setTimeout(()=>n.classList.remove("show"),1500);
+                                                                                                                                    }
+
+                                                                                                                                    /* FUNDO PARTICULAS NEON */
+                                                                                                                                    const canvas=document.getElementById("bg");
+                                                                                                                                    const ctx=canvas.getContext("2d");
+                                                                                                                                    canvas.width=window.innerWidth;
+                                                                                                                                    canvas.height=window.innerHeight;
+
+                                                                                                                                    let particles=[];
+                                                                                                                                    for(let i=0;i<150;i++){
+                                                                                                                                      particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,dx:(Math.random()-0.5)*1.2,dy:(Math.random()-0.5)*1.2});
+                                                                                                                                      }
+
+                                                                                                                                      function animate(){
+                                                                                                                                        ctx.clearRect(0,0,canvas.width,canvas.height);
+                                                                                                                                          ctx.strokeStyle="rgba(255,0,0,0.2)";
+                                                                                                                                            ctx.fillStyle="rgba(255,0,0,0.8)";
+                                                                                                                                              particles.forEach(p=>{
+                                                                                                                                                  p.x+=p.dx;
+                                                                                                                                                      p.y+=p.dy;
+                                                                                                                                                          if(p.x<0||p.x>canvas.width)p.dx*=-1;
+                                                                                                                                                              if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+                                                                                                                                                              
+                                                                                                                                                                  ctx.beginPath();
+                                                                                                                                                                      ctx.arc(p.x,p.y,2,0,Math.PI*2);
+                                                                                                                                                                          ctx.fill();
+                                                                                                                                                                            });
+                                                                                                                                                                              for(let i=0;i<particles.length;i++){
+                                                                                                                                                                                  for(let j=i+1;j<particles.length;j++){
+                                                                                                                                                                                        let dx=particles[i].x-particles[j].x;
+                                                                                                                                                                                              let dy=particles[i].y-particles[j].y;
+                                                                                                                                                                                                    let dist=Math.sqrt(dx*dx+dy*dy);
+                                                                                                                                                                                                          if(dist<120){
+                                                                                                                                                                                                                  ctx.beginPath();
+                                                                                                                                                                                                                          ctx.moveTo(particles[i].x,particles[i].y);
+                                                                                                                                                                                                                                  ctx.lineTo(particles[j].x,particles[j].y);
+                                                                                                                                                                                                                                          ctx.stroke();
+                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                                        requestAnimationFrame(animate);
+                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                        animate();
+                                                                                                                                                                                                                                                        </script>
+
+                                                                                                                                                                                                                                                        </body>
+                                                                                                                                                                                                                                                        </html>
